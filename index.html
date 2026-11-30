@@ -14,30 +14,17 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="cursor" data-cursor></div>
-  <div class="cursor-dot" data-cursor-dot></div>
-
-  <div class="loader" data-loader>
-    <canvas id="loader-bg" data-loader-canvas></canvas>
-    <div class="loader__content">
-      <div class="loader__count"><span data-count>0</span><i>%</i></div>
-      <div class="loader__bar"><span data-bar></span></div>
-    </div>
-  </div>
-
-  <canvas id="bg" data-bg></canvas>
   <div class="scrollbar" data-scrollbar></div>
-  <div class="counter" data-counter><b>00</b> / 05</div>
 
   <header class="nav" data-nav>
     <a href="#top" class="nav__brand" data-link>Dvij<span>.</span></a>
-    <nav class="nav__links" data-nav-links>
+    <nav class="nav__links" id="navigation" aria-label="Primary" data-nav-links>
       <a href="#about" data-link>About</a>
       <a href="#work" data-link>Work</a>
       <a href="#stack" data-link>Stack</a>
       <a href="#contact" class="nav__cta" data-link>Contact</a>
     </nav>
-    <button class="nav__burger" data-burger aria-label="Toggle menu">
+    <button class="nav__burger" data-burger aria-label="Menu" aria-controls="navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </header>
@@ -52,14 +39,14 @@
           <span class="line"><span class="word" data-word>real</span> <span class="word" data-word>products.</span></span>
         </h1>
         <div class="hero__meta">
-          <p data-reveal>Full-stack engineer building AI-powered, accessible<br>products that solve real problems.</p>
+          <p data-reveal>Full-stack engineer building AI-powered, accessible products that solve real problems.</p>
           <a href="#work" class="hero__scroll" data-link data-magnetic>
             <span>Explore Work</span>
             <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12h16m0 0l-6-6m6 6l-6 6" stroke="#ff4d1c" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
       </div>
-      <div class="hero__years" data-reveal>~5<i>yrs<br>of building</i></div>
+      <div class="hero-art" aria-hidden="true"><canvas data-sculpture></canvas></div>
     </section>
 
     <section class="marquee" aria-hidden="true">
@@ -68,6 +55,88 @@
         <span>React</span><span>·</span><span>TypeScript</span><span>·</span><span>Next.js</span><span>·</span><span>Node.js</span><span>·</span><span>FastAPI</span><span>·</span><span>Kotlin</span><span>·</span><span>Flutter</span><span>·</span><span>PostgreSQL</span><span>·</span><span>Azure</span><span>·</span><span>Electron</span><span>·</span>
       </div>
     </section>
+
+    <section class="work" id="work">
+      <div class="section-head" data-reveal>
+        <h2>Selected Work</h2>
+        <span class="section-head__num">/ 05 projects</span>
+      </div>
+    </section>
+    <div class="gallery" data-gallery>
+      <div class="gallery__track" data-gallery-track>
+        <article class="card" data-card data-shape="1" style="--card-accent:#ff4d1c">
+          <div class="card__top"><span class="card__index">01 / 05</span><span class="card__badge">Live · real users</span></div>
+          <div class="art-stage" aria-hidden="true"><canvas class="project-art"></canvas></div>
+          <div class="project-copy">
+            <h3 class="card__title">Twig</h3>
+            <p class="card__type">Desktop Git Client</p>
+            <p class="card__desc">Visual Git client on Electron + React + simple-git. Custom SVG/canvas commit graph, diff viewer, staging, branch & stash managers, push/pull/fetch panels. Full MERN backend on Render with MongoDB Atlas, security hardened. Waitlist, AdSense, Search Console.</p>
+          </div>
+          <div class="card__foot">
+            <div class="card__tags"><span>Electron</span><span>React</span><span>simple-git</span><span>MongoDB</span></div>
+            <a class="card__link" href="https://twig-tau.vercel.app" target="_blank" rel="noopener" data-link data-magnetic>Visit ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-card data-shape="2" style="--card-accent:#1e4dd8">
+          <div class="card__top"><span class="card__index">02 / 05</span><span class="card__badge">Strongest piece</span></div>
+          <div class="art-stage" aria-hidden="true"><canvas class="project-art"></canvas></div>
+          <div class="project-copy">
+            <h3 class="card__title">NeuroCanopy</h3>
+            <p class="card__type">AI EdTech Platform</p>
+            <p class="card__desc">Full-stack AI learning platform. Voice viva (Azure Speech SDK + Groq), Quantum Scheduler, syllabus parser, D3.js knowledge tree, Panic Mode, tool-calling AI chat. React/TS front end, Node/Express API, Supabase PostgreSQL, deployed on Azure App Service + Vercel.</p>
+          </div>
+          <div class="card__foot">
+            <div class="card__tags"><span>React</span><span>Node</span><span>Supabase</span><span>Azure Speech</span><span>Groq</span></div>
+            <a class="card__link" href="https://dvij.in" target="_blank" rel="noopener" data-link data-magnetic>Visit ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-card data-shape="3" style="--card-accent:#0f9d6b">
+          <div class="card__top"><span class="card__index">03 / 05</span><span class="card__badge">Polishing</span></div>
+          <div class="art-stage" aria-hidden="true"><canvas class="project-art"></canvas></div>
+          <div class="project-copy">
+            <h3 class="card__title">OptiSync</h3>
+            <p class="card__type">Eye-Tracking Accessibility App</p>
+            <p class="card__desc">Hands-free Android control. MediaPipe Face Mesh + CameraX drive a cursor with nose tracking; blink, wink, eyebrow and mouth gestures fire system actions via an AccessibilityService. Niche, on-device ML accessibility.</p>
+          </div>
+          <div class="card__foot">
+            <div class="card__tags"><span>Kotlin</span><span>MediaPipe</span><span>CameraX</span><span>Accessibility</span></div>
+            <span class="card__link card__link--soon" data-magnetic>Soon</span>
+          </div>
+        </article>
+
+        <article class="card" data-card data-shape="4" style="--card-accent:#e0a400">
+          <div class="card__top"><span class="card__index">04 / 05</span><span class="card__badge">Play Store ready</span></div>
+          <div class="art-stage" aria-hidden="true"><canvas class="project-art"></canvas></div>
+          <div class="project-copy">
+            <h3 class="card__title">Interview Ace</h3>
+            <p class="card__type">AI Interview Prep</p>
+            <p class="card__desc">Cross-platform Flutter app powered by Groq. AI mock interviews, company-specific question banks, answer evaluation, resume review with PDF extraction, weak-area detection and result sharing.</p>
+          </div>
+          <div class="card__foot">
+            <div class="card__tags"><span>Flutter</span><span>Groq</span><span>Dart</span></div>
+            <span class="card__link card__link--soon" data-magnetic>Soon</span>
+          </div>
+        </article>
+
+        <article class="card" data-card data-shape="5" style="--card-accent:#c8431f">
+          <div class="card__top"><span class="card__index">05 / 05</span><span class="card__badge">pip install</span></div>
+          <div class="art-stage" aria-hidden="true"><canvas class="project-art"></canvas></div>
+          <div class="project-copy">
+            <h3 class="card__title">winfix</h3>
+            <p class="card__type">Windows CLI Toolkit</p>
+            <p class="card__desc">A focused Python CLI with ~18 commands for everyday Windows pain points — freeing ports, killing file locks, RAM cleanup, network and startup fixes. A dev tool devs actually want.</p>
+          </div>
+          <div class="card__foot">
+            <div class="card__tags"><span>Python</span><span>CLI</span><span>pip</span></div>
+            <span class="card__link card__link--soon" data-magnetic>Soon</span>
+          </div>
+        </article>
+      </div>
+
+    </div>
+
 
     <section class="about" id="about" data-section data-shape="0">
       <div class="section-head" data-reveal>
@@ -111,83 +180,6 @@
 
       </div>
     </section>
-
-    <section class="work" id="work">
-      <div class="section-head" data-reveal>
-        <h2>Selected Work</h2>
-        <span class="section-head__num">/ 05 projects</span>
-      </div>
-    </section>
-    <div class="gallery" data-gallery>
-      <div class="gallery__track" data-gallery-track>
-        <article class="card" data-card data-shape="1" style="--card-accent:#ff4d1c">
-          <div class="card__top"><span class="card__index">01 / 05</span><span class="card__badge">Live · real users</span></div>
-          <div>
-            <h3 class="card__title">Twig</h3>
-            <p class="card__type">Desktop Git Client</p>
-            <p class="card__desc">Visual Git client on Electron + React + simple-git. Custom SVG/canvas commit graph, diff viewer, staging, branch & stash managers, push/pull/fetch panels. Full MERN backend on Render with MongoDB Atlas, security hardened. Waitlist, AdSense, Search Console.</p>
-          </div>
-          <div class="card__foot">
-            <div class="card__tags"><span>Electron</span><span>React</span><span>simple-git</span><span>MongoDB</span></div>
-            <a class="card__link" href="https://twig-tau.vercel.app" target="_blank" rel="noopener" data-link data-magnetic>Visit ↗</a>
-          </div>
-        </article>
-
-        <article class="card" data-card data-shape="2" style="--card-accent:#1e4dd8">
-          <div class="card__top"><span class="card__index">02 / 05</span><span class="card__badge">Strongest piece</span></div>
-          <div>
-            <h3 class="card__title">NeuroCanopy</h3>
-            <p class="card__type">AI EdTech Platform</p>
-            <p class="card__desc">Full-stack AI learning platform. Voice viva (Azure Speech SDK + Groq), Quantum Scheduler, syllabus parser, D3.js knowledge tree, Panic Mode, tool-calling AI chat. React/TS front end, Node/Express API, Supabase PostgreSQL, deployed on Azure App Service + Vercel.</p>
-          </div>
-          <div class="card__foot">
-            <div class="card__tags"><span>React</span><span>Node</span><span>Supabase</span><span>Azure Speech</span><span>Groq</span></div>
-            <a class="card__link" href="https://dvij.in" target="_blank" rel="noopener" data-link data-magnetic>Visit ↗</a>
-          </div>
-        </article>
-
-        <article class="card" data-card data-shape="3" style="--card-accent:#0f9d6b">
-          <div class="card__top"><span class="card__index">03 / 05</span><span class="card__badge">Polishing</span></div>
-          <div>
-            <h3 class="card__title">OptiSync</h3>
-            <p class="card__type">Eye-Tracking Accessibility App</p>
-            <p class="card__desc">Hands-free Android control. MediaPipe Face Mesh + CameraX drive a cursor with nose tracking; blink, wink, eyebrow and mouth gestures fire system actions via an AccessibilityService. Niche, on-device ML accessibility.</p>
-          </div>
-          <div class="card__foot">
-            <div class="card__tags"><span>Kotlin</span><span>MediaPipe</span><span>CameraX</span><span>Accessibility</span></div>
-            <span class="card__link card__link--soon" data-magnetic>Soon</span>
-          </div>
-        </article>
-
-        <article class="card" data-card data-shape="4" style="--card-accent:#e0a400">
-          <div class="card__top"><span class="card__index">04 / 05</span><span class="card__badge">Play Store ready</span></div>
-          <div>
-            <h3 class="card__title">Interview Ace</h3>
-            <p class="card__type">AI Interview Prep</p>
-            <p class="card__desc">Cross-platform Flutter app powered by Groq. AI mock interviews, company-specific question banks, answer evaluation, resume review with PDF extraction, weak-area detection and result sharing.</p>
-          </div>
-          <div class="card__foot">
-            <div class="card__tags"><span>Flutter</span><span>Groq</span><span>Dart</span></div>
-            <span class="card__link card__link--soon" data-magnetic>Soon</span>
-          </div>
-        </article>
-
-        <article class="card" data-card data-shape="5" style="--card-accent:#c8431f">
-          <div class="card__top"><span class="card__index">05 / 05</span><span class="card__badge">pip install</span></div>
-          <div>
-            <h3 class="card__title">winfix</h3>
-            <p class="card__type">Windows CLI Toolkit</p>
-            <p class="card__desc">A focused Python CLI with ~18 commands for everyday Windows pain points — freeing ports, killing file locks, RAM cleanup, network and startup fixes. A dev tool devs actually want.</p>
-          </div>
-          <div class="card__foot">
-            <div class="card__tags"><span>Python</span><span>CLI</span><span>pip</span></div>
-            <span class="card__link card__link--soon" data-magnetic>Soon</span>
-          </div>
-        </article>
-      </div>
-      <div class="gallery__hint"><span></span> scroll to explore</div>
-    </div>
-
 
     <!-- JOURNEY — Editorial milestone cards -->
     <section class="journey" id="journey" data-section>
@@ -325,10 +317,6 @@
     <section class="stack" id="stack" data-section data-shape="0">
 
 
-
-    <section class="stack" id="stack" data-section data-shape="0">
-
-
       <div class="section-head" data-reveal>
         <h2>Tech Stack</h2>
         <span class="section-head__num">/ what I build with</span>
@@ -441,6 +429,8 @@
   <script src="ScrollTrigger.min.js"></script>
   <!-- Three.js — local, exposes window.THREE for particle morph system -->
   <script src="three.min.js"></script>
+  <script src="sculpture.js" defer></script>
+  <script src="project-art.js" defer></script>
   <script src="main.js" defer></script>
 
 </body>

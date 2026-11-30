@@ -2,7 +2,7 @@
    space and paint from back to front, including on devices without WebGL. */
 (() => {
   const canvas = document.querySelector('[data-sculpture]');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas?.getContext('2d');
   if (!ctx || !window.THREE) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const {Vector3, Euler, Matrix4} = THREE;
@@ -40,7 +40,9 @@
     rotation.set(-0.36 + pitch * 0.24 + scroll * 0.72, 0.4 + yaw * 0.33 + elapsed * 0.12 + scroll * 1.1 + impulse, -0.51 + Math.sin(elapsed * 0.31) * 0.06);
     matrix.makeRotationFromEuler(rotation);
     ctx.clearRect(0, 0, w, h);
-    const size = Math.min(w, h) * 0.253;
+    // Open the cut surfaces as the sculpture leaves the hero.
+    const spread = scroll * scroll * .23;
+    const size = Math.min(w, h) * 0.222;
     slices.forEach(s => { s.depth = tmp.copy(s.point).applyMatrix4(matrix).z; });
     slices.sort((a, b) => a.depth - b.depth);
     for (const s of slices) {
@@ -56,6 +58,8 @@
       ctx.beginPath();
       s.rim.forEach((v, i) => {
         tmp.copy(v).applyMatrix4(matrix);
+        tmp.x += s.point.x * spread;
+        tmp.y += s.point.y * spread;
         const perspective = 6 / (6 - tmp.z);
         const x = w / 2 + tmp.x * size * perspective;
         const y = h / 2 - tmp.y * size * perspective;

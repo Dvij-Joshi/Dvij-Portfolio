@@ -14,7 +14,7 @@
       ctx.translate(w / 2, h / 2);
       const unit = Math.min(w, h) / 300;
       ctx.scale(unit, unit);
-      const color = ['#ff9d73','#b7abff','#76e6c3','#ffd878','#92d7ff'][index];
+      const color = ['#ab431a','#244dae','#16785c','#9c650c','#92422c'][index];
       ctx.strokeStyle = ctx.fillStyle = color;
       function dot(x,y,r) { ctx.beginPath(); ctx.arc(x,y,r,0,tau); ctx.fill(); }
       function line(coords) {
@@ -26,7 +26,7 @@
         ctx.transform(.93,-.23,.24,.92,0,0);
         for (let layer=3; layer>=0; layer--) {
           ctx.save(); ctx.translate(layer*5,layer*7);
-          ctx.fillStyle=layer?'#452b27':'#29201e';
+          ctx.fillStyle=layer?'#d89471':'#f6dfc6';
           ctx.beginPath(); ctx.roundRect(-116,-94,232,188,9); ctx.fill(); ctx.stroke(); ctx.restore();
         }
         ctx.lineWidth=2.6;
@@ -55,7 +55,7 @@
         for(let i=-31;i<=31;i++){const x=i*4;const amp=5+74*Math.exp(-i*i/325)*(.2+.8*Math.abs(Math.cos(i*.18)));ctx.globalAlpha=.45+.55*(1-Math.abs(i)/32);line([[x,-amp],[x,amp]]);}
       } else {
         ctx.transform(.96,-.17,.16,.98,0,0);
-        ctx.fillStyle='#172630';ctx.beginPath();ctx.roundRect(-118,-80,236,160,9);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#f1dccc';ctx.beginPath();ctx.roundRect(-118,-80,236,160,9);ctx.fill();ctx.stroke();
         line([[-118,-52],[118,-52]]);ctx.fillStyle=color;[-102,-92,-82].forEach(x=>dot(x,-66,2.4));
         ctx.font='15px monospace';ctx.fillText('> pip install winfix',-99,-11);
         for(let i=0;i<13;i++)ctx.fillRect(-98+i*10,13,7,7);
