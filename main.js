@@ -361,7 +361,12 @@
       // Wave grid
       const gridP = gridGeo.attributes.position.array;
       for (let i = 0; i < gridP.length; i += 3) {
-        gridP[i+2] = Math.sin((gridBase[i] + t * 1.5) * 0.2) * 1.2 + Math.cos((gridBase[i+1] + t * 1.2) * 0.2) * 1.2;
+        const x = gridBase[i];
+        const y = gridBase[i+1];
+        // Small, frequent waves
+        gridP[i+2] = Math.sin(x * 0.2 + t * 0.5) * 2.0 + 
+                     Math.cos(y * 0.22 + t * 0.4) * 1.5 + 
+                     Math.sin((x - y) * 0.15 - t * 0.3) * 1.0;
       }
       gridGeo.attributes.position.needsUpdate = true;
 

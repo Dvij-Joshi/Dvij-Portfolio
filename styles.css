@@ -131,7 +131,7 @@ section{padding:clamp(80px,12vh,160px) clamp(20px,5vw,64px)}
 .hero__scroll svg{transition:transform .4s var(--ease)}
 .hero__scroll:hover svg{transform:translateY(4px)}
 .hero__years{position:absolute;right:clamp(20px,5vw,64px);top:34%;font-family:var(--serif);font-size:clamp(2rem,6vw,5rem);color:var(--accent);z-index:3}
-.hero__years i{font-style:normal;font-size:.35em;display:block;text-align:right;color:var(--ink-dim)}
+.hero__years i{font-style:normal;font-size:.35em;display:block;text-align:center;color:var(--ink-dim)}
 @media(max-width:820px){.hero__years{display:none}}
 
 /* MARQUEE */
