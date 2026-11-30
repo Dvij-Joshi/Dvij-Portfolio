@@ -460,7 +460,7 @@ section:focus, main:focus { outline: none; }
 .chapter { position: relative; border-top: 1px solid #bfb6a6; padding: clamp(22px,3vw,52px) 0 clamp(42px,6vw,96px); }
 .chapter::before { content: ''; position: absolute; inset: -1px 0 auto; height: 2px; background: var(--accent);
   transform: scaleX(var(--chapter-progress,1)); transform-origin: left; }
-.chapter-date { font: 400 clamp(2.7rem,5.7vw,6rem)/1 var(--serif); letter-spacing: -.06em; color: #9e3b19; }
+.chapter-date { font: 400 clamp(2.3rem,4.7vw,5rem)/1.06 var(--serif); letter-spacing: -.05em; color: #9e3b19; }
 .chapter-story { max-width: 55ch; }
 .chapter-era { margin: 26px 0 8px; font: .76rem var(--mono); text-transform: uppercase; letter-spacing: .09em; color: var(--ink-dim); }
 .chapter h3 { font: 450 clamp(1.6rem,2.6vw,3.4rem)/1.08 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
