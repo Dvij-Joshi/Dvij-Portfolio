@@ -30,7 +30,7 @@
       const curtain = document.querySelector('.intro-curtain');
       curtain.hidden = false;
       // Release the overlay even if the browser cancels its animation mid-flight.
-      const deadline = setTimeout(() => curtain.remove(), 1800);
+      const deadline = setTimeout(() => curtain.remove(), 4100);
       curtain.addEventListener('animationend', event => {
         if (event.animationName === 'intro-open') {
           clearTimeout(deadline);
