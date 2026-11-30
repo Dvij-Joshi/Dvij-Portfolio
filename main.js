@@ -145,57 +145,55 @@
       }
     }
 
-    // ---------- JOURNEY: milestone card reveal ----------
-    if (!prefersReduced) {
-      const milestones = $$('[data-milestone]');
-      milestones.forEach((row, i) => {
-        const card = row.querySelector('[data-milestone-card]');
-        if (!card) return;
-
-        ScrollTrigger.create({
-          trigger: row,
-          start: 'top 85%',   // only fires once this item enters view
-          onEnter() {
-            row.classList.add('is-visible');
-            gsap.to(card, {
-              opacity: 1,
-              y: 0,
-              duration: 0.85,
-              ease: 'power3.out',
-              delay: 0.05 * i
-            });
-          },
-          onLeaveBack() {
-            row.classList.remove('is-visible');
-            gsap.set(card, { opacity: 0, y: 28 });
-          }
+    const layouts = gsap.matchMedia();
+    const cards = $$('[data-card]');
+    layouts.add('(min-width: 900px) and (min-height: 580px) and (prefers-reduced-motion: no-preference)', () => {
+      const gallery = $('[data-gallery]');
+      const screen = $('.work-screen');
+      const stages = cards.map(card => $('.art-stage', card));
+      gallery.classList.add('work-reader');
+      stages.forEach((stage, index) => {
+        stage.style.setProperty('--card-accent', cards[index].style.getPropertyValue('--card-accent'));
+        screen.append(stage);
+        if (!index) return;
+        const change = gsap.timeline({
+          scrollTrigger: { trigger: cards[index], start: 'top 86%', end: 'top 36%', scrub: .38 }
         });
+        change.fromTo(stage, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', ease: 'none' })
+          .fromTo(stage.firstElementChild, { yPercent: 16, scale: 1.12 }, { yPercent: 0, scale: 1, ease: 'none' }, 0);
       });
-    }
-
-
-
-
-
-    // Hero text parallax
-
-    if (!prefersReduced && !mqMobile.matches) {
-      $$('.hero__title .line').forEach((line, i) => {
-        gsap.to(line, {
-          yPercent: -(i + 1) * 12,
-          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      return () => {
+        stages.forEach((stage, i) => cards[i].querySelector('.project-copy').before(stage));
+        gallery.classList.remove('work-reader');
+      };
+    });
+    layouts.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.to('.folio', { rotationY: 8, rotationZ: 3, yPercent: 12, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
+      $$('.chapter').forEach(chapter => {
+        const reveal = gsap.timeline({
+          scrollTrigger: { trigger: chapter, start: 'top 94%', end: 'top 56%', scrub: .35 }
         });
+        reveal.fromTo($('.chapter-story', chapter), { y: 32, opacity: .45 }, { y: 0, opacity: 1, ease: 'none' }, 0)
+          .fromTo(chapter, { '--chapter-progress': 0 }, { '--chapter-progress': 1, ease: 'none' }, 0);
       });
-    }
-
-    if (!prefersReduced) {
-      $$('.art-stage').forEach(stage => {
-        gsap.fromTo(stage.firstElementChild, { yPercent: 6, rotation: -5, scale: .88 }, {
-          yPercent: -5, rotation: 3, scale: 1.06, ease: 'none',
-          scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: .65 }
-        });
+    });
+    layouts.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => {
+      cards.forEach(card => {
+        const stage = $('.art-stage', card);
+        gsap.fromTo(stage.firstElementChild, { scale: .88, yPercent: 10 }, { scale: 1.04, yPercent: -4,
+          ease: 'none', scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom 20%', scrub: .4 } });
       });
-    }
+    });
+    const chapters = $$('.chapter');
+    const links = $$('.chapter-index a');
+    chapters.forEach((chapter, i) => {
+      const select = () => links.forEach((link, j) => {
+        if (i === j) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      ScrollTrigger.create({ trigger: chapter, start: 'top 55%', end: 'bottom 55%', onEnter: select, onEnterBack: select });
+    });
 
     // Stack cards: scroll-driven scale-down stacking
     const stackCards = $$('[data-stack-card]');
