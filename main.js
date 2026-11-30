@@ -168,7 +168,7 @@
       };
     });
     layouts.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.to('.folio', { rotationY: 8, rotationZ: 3, yPercent: 12, ease: 'none',
+      gsap.fromTo('.desk-photo', {scale: 1.02}, { scale: 1.07, yPercent: 2, ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
       $$('.chapter').forEach(chapter => {
         const reveal = gsap.timeline({
@@ -195,31 +195,47 @@
       ScrollTrigger.create({ trigger: chapter, start: 'top 55%', end: 'bottom 55%', onEnter: select, onEnterBack: select });
     });
 
-    // Stack cards: scroll-driven scale-down stacking
-    const stackCards = $$('[data-stack-card]');
-    if (stackCards.length && !prefersReduced) {
-      stackCards.forEach((card, i) => {
-        // Entrance animation
-        gsap.from(card, {
-          y: 50, opacity: 0,
-          duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: card, start: 'top 88%' }
-        });
+    layouts.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.tool-switches button', { y: 14, opacity: 0, stagger: .055, duration: .55,
+        scrollTrigger: { trigger: '.toolbench', start: 'top 90%', once: true } });
+      const mail = gsap.timeline({scrollTrigger: {trigger: '.contact', start: 'top 95%', end: 'center 65%', scrub: .55}});
+      mail.from('.envelope', { y: 28, rotation: -12, ease: 'none' })
+        .fromTo('.note', { yPercent: 30 }, { yPercent: -22, ease: 'none' }, 0);
+    });
+  }
 
-        // Scale down slightly as next card stacks — no color change
-        if (i < stackCards.length - 1) {
-          gsap.to(card, {
-            scale: 0.96 - i * 0.01,
-            scrollTrigger: {
-              trigger: stackCards[i + 1],
-              start: 'top bottom',
-              end: 'top top',
-              scrub: true
-            }
-          });
-        }
+  function initTools() {
+    const list = $('.tool-switches');
+    const keys = $$('button', list);
+    const panels = $$('.tool-panel');
+    list.hidden = false;
+    list.setAttribute('role', 'tablist');
+    function select(index, animate = true) {
+      keys.forEach((key, i) => {
+        key.setAttribute('aria-selected', i === index);
+        key.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
       });
+      if (animate && !prefersReduced) panels[index].animate(
+        [{opacity: .4, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}],
+        {duration: 300, easing: 'ease-out'}
+      );
     }
+    keys.forEach((key, i) => {
+      key.setAttribute('role', 'tab');
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', key.id);
+      key.addEventListener('click', () => select(i));
+      key.addEventListener('keydown', event => {
+        const next = {ArrowRight: (i + 1) % keys.length, ArrowLeft: (i + keys.length - 1) % keys.length,
+          Home: 0, End: keys.length - 1}[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(next);
+        keys[next].focus();
+      });
+    });
+    select(0, false);
   }
 
   /* ---------- NAV + HAMBURGER ---------- */
@@ -258,6 +274,7 @@
     }));
   }
 
+  initTools();
   initNav();
   if (!prefersReduced) initMarquee();
   initLenis();
