@@ -47,7 +47,16 @@
   function initScroll() {
     if (window.gsap && !prefersReduced) {
       gsap.set('[data-word]', { yPercent: 115 });
-      gsap.to('[data-word]', { yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: 0.08, delay: 0.1 });
+      const enterHero = () => gsap.to('[data-word]', {
+        yPercent: 0, duration: 1, ease: 'power4.out', stagger: .065
+      });
+      const curtain = $('.intro-curtain:not([hidden])');
+      const opening = curtain?.getAnimations().find(effect => effect.animationName === 'intro-open');
+      if (opening && opening.currentTime !== null) {
+        // Start the headline as the paper edge travels down past the navigation.
+        const remaining = Math.max(0, opening.effect.getTiming().delay + 110 - Number(opening.currentTime));
+        gsap.delayedCall(remaining / 1000, enterHero);
+      } else enterHero();
     }
 
     const bar = $('[data-scrollbar]');

@@ -14,6 +14,31 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="intro-curtain" hidden aria-hidden="true">
+    <div class="intro-lockup">
+      <div class="intro-mask"><div class="intro-name">Dvij<span>.</span></div></div>
+      <div class="intro-rule"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try {
+        if (sessionStorage.getItem('dvij-intro-seen')) return;
+        sessionStorage.setItem('dvij-intro-seen', '1');
+      } catch { /* Storage is optional for the intro. */ }
+      const curtain = document.querySelector('.intro-curtain');
+      curtain.hidden = false;
+      // Release the overlay even if the browser cancels its animation mid-flight.
+      const deadline = setTimeout(() => curtain.remove(), 1800);
+      curtain.addEventListener('animationend', event => {
+        if (event.animationName === 'intro-open') {
+          clearTimeout(deadline);
+          curtain.remove();
+        }
+      });
+    })();
+  </script>
   <div class="scrollbar" data-scrollbar></div>
 
   <header class="nav" data-nav>
