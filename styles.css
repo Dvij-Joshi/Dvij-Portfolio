@@ -132,8 +132,11 @@ section{padding:clamp(80px,12vh,160px) clamp(20px,5vw,64px)}
 .card__foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;position:relative;z-index:2}
 .card__tags{display:flex;flex-wrap:wrap;gap:8px}
 .card__tags span{font-family:var(--mono);font-size:.72rem;border:1.5px solid var(--line);padding:5px 11px;border-radius:40px}
-.card__link{font-family:var(--mono);font-size:.84rem;white-space:nowrap;background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:50px;transition:background .3s}
+.card__actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.card__link{font-family:var(--mono);font-size:.84rem;white-space:nowrap;background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:50px;transition:background .3s,color .3s,border-color .3s}
 .card__link:hover{background:var(--card-accent,var(--accent))}
+.card__link--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:10.5px 18px}
+.card__link--ghost:hover{background:var(--card-accent,var(--accent));border-color:var(--card-accent,var(--accent));color:var(--paper)}
 .card__link--soon{background:transparent;color:var(--ink-dim);border:1.5px solid var(--line);cursor:default}
 .card__link--soon:hover{background:transparent}
 .gallery__hint{position:absolute;left:clamp(20px,5vw,64px);bottom:30px;font-family:var(--mono);font-size:.78rem;color:var(--ink-dim);display:flex;align-items:center;gap:10px}
@@ -539,7 +542,7 @@ section:focus, main:focus { outline: none; }
 .contact__eyebrow { margin-bottom: 16px; }
 .contact-message h2 { font: 400 clamp(4rem,10.5vw,11rem)/1 var(--serif); letter-spacing: -.08em; }
 .contact-message h2 em { color: #ad3e1b; }
-.contact-links { display: flex; align-items: center; gap: 22px; margin-top: 24px; }
+.contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 24px; }
 .contact-links a,.footer a { padding-block: 9px; border-bottom: 1px solid currentColor; }
 .contact-links a:hover,.footer a:hover { color: #a03e19; }
 .mail-art { display: grid; place-items: center; padding-top: 55px; }
