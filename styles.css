@@ -320,12 +320,12 @@ section{padding:clamp(80px,12vh,160px) clamp(20px,5vw,64px)}
 }
 @media(max-width:480px){
   .about__facts-sep{display:none}
-  .about__facts{gap:0;flex-direction:row;flex-wrap:wrap}
+  .about__facts{gap:0;flex-direction:column}
   .about__facts > div:not(.about__facts-sep){
-    flex:0 0 50%;
-    border-bottom:2px solid var(--ink);
+    flex:0 0 auto;
+    border-bottom:1px solid var(--ink);
   }
-  .about__facts > div:not(.about__facts-sep):nth-last-child(-n+2){border-bottom:none}
+  .about__facts > div:not(.about__facts-sep):last-child{border-bottom:none}
 }
 
 /* CONTACT */
