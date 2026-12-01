@@ -14,7 +14,7 @@
       ctx.translate(w / 2, h / 2);
       const unit = Math.min(w, h) / 300;
       ctx.scale(unit, unit);
-      const color = ['#ab431a','#244dae','#0e7490','#6d4c9c','#16785c','#9c650c','#92422c'][index];
+      const color = ['#ab431a','#244dae','#0e7490','#6d4c9c','#9c650c','#92422c'][index];
       ctx.strokeStyle = ctx.fillStyle = color;
       function dot(x,y,r) { ctx.beginPath(); ctx.arc(x,y,r,0,tau); ctx.fill(); }
       function line(coords) {
@@ -68,13 +68,6 @@
         ctx.globalAlpha=1; dot(0,0,15);
         ctx.globalAlpha=.4; ctx.beginPath(); ctx.arc(0,0,26,0,tau); ctx.stroke();
       } else if(index===4) {
-        for(let i=0;i<64;i++){
-          const a=i*tau/64;ctx.globalAlpha=.24+.66*(1+Math.cos(a))/2;
-          const pts=Array.from({length:34},(_,j)=>{const r=24+j*2.5,t=a+j*.023;return [r*Math.cos(t),r*Math.sin(t)*.83]});line(pts);
-        }
-        ctx.globalAlpha=1;
-        for(const x of [-1,1]) for(const y of [-1,1]) line([[x*117,y*60],[x*117,y*82],[x*94,y*82]]);
-      } else if(index===5) {
         ctx.rotate(-.16);ctx.lineWidth=3;ctx.lineCap='round';
         for(let i=-31;i<=31;i++){const x=i*4;const amp=5+74*Math.exp(-i*i/325)*(.2+.8*Math.abs(Math.cos(i*.18)));ctx.globalAlpha=.45+.55*(1-Math.abs(i)/32);line([[x,-amp],[x,amp]]);}
       } else {
